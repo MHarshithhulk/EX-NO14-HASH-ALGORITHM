@@ -1,5 +1,7 @@
 # EX-NO14-HASH-ALGORITHM
-
+## Name: Harshith M
+## Reg no: 212224040206
+## Date: 04.12.2026
 ## AIM:
 To implement HASH ALGORITHM
 
@@ -27,9 +29,43 @@ To implement HASH ALGORITHM
 
 
 ## Program:
+```
+#include <stdio.h>
+#include <string.h>
 
+// Simple Hash Function (DJB2 Algorithm)
+unsigned long generateHash(char *str) {
+    unsigned long hash = 5381;
+    int c;
+
+    while ((c = *str++)) {
+        // hash * 33 + c
+        hash = ((hash << 5) + hash) + c;
+    }
+
+    return hash;
+}
+
+int main() {
+    char message[100];
+
+    printf("Enter the message to hash: ");
+    fgets(message, sizeof(message), stdin);
+    message[strcspn(message, "\n")] = '\0'; // Remove trailing newline
+
+    unsigned long digest = generateHash(message);
+
+    printf("Hash Value (Decimal): %lu\n", digest);
+    printf("Hash Digest (Hex)   : %lx\n", digest);
+
+    return 0;
+}
+
+```
 
 ## Output:
+
+<img width="607" height="206" alt="image" src="https://github.com/user-attachments/assets/24de2398-d6c9-4b55-b349-89ca5cfaae85" />
 
 ## Result:
 The program is executed successfully.
